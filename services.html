@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدمات و قیمت‌ها | باربرشاپ سلطان</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-scissors"></i> باربرشاپ <span>سلطان</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">خانه</a>
+        <a href="services.html" class="active">خدمات</a>
+        <a href="booking.html">رزرو نوبت</a>
+        <a href="my-bookings.html">نوبت‌های من</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+      <div class="nav-auth" id="navAuth"></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="منو">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== هدر صفحه ===== -->
+  <section class="page-header">
+    <div class="container">
+      <h1>خدمات و <span class="gold">قیمت‌ها</span></h1>
+      <p>لیست کامل خدمات آرایشگاه با قیمت و مدت زمان هر خدمت</p>
+    </div>
+  </section>
+
+  <!-- ===== فیلتر دسته‌بندی ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" id="filterBar">
+        <!-- دکمه‌های فیلتر با JS ساخته می‌شن -->
+      </div>
+
+      <!-- لیست خدمات -->
+      <div class="service-list" id="serviceList">
+        <!-- با JS پر می‌شه -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>خدمت موردنظرت رو پیدا کردی؟</h2>
+      <p>همین حالا نوبتت رو رزرو کن.</p>
+      <a href="booking.html" class="btn btn-gold">رزرو نوبت</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3><i class="fa-solid fa-scissors gold"></i> باربرشاپ سلطان</h3>
+        <p>جایی که استایل مردانه معنا پیدا می‌کنه.</p>
+      </div>
+      <div>
+        <h4>لینک‌ها</h4>
+        <a href="index.html">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html">رزرو نوبت</a>
+        <a href="contact.html">تماس با ما</a>
+      </div>
+      <div>
+        <h4>تماس</h4>
+        <p><i class="fa-solid fa-location-dot"></i> تهران، خیابان ولیعصر</p>
+        <p><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+        <p><i class="fa-regular fa-clock"></i> ۱۰ تا ۲۱</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © ۱۴۰۴ باربرشاپ سلطان — تمام حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>
