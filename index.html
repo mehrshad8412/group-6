@@ -1,11 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>باربرشاپ سلطان | آرایشگاه مردانه</title>
+
+  <!-- فونت فارسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- آیکون‌ها -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-scissors"></i> باربرشاپ <span>سلطان</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html">رزرو نوبت</a>
+        <a href="my-bookings.html">نوبت‌های من</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+
+      <div class="nav-auth" id="navAuth">
+        <!-- با JS پر می‌شه (ورود/ثبت‌نام یا نام کاربر + خروج) -->
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="منو">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge">✨ از سال ۱۳۸۵ در خدمت شما</span>
+        <h1>ظاهرت، <span class="gold">امضای شخصیتته</span></h1>
+        <p>
+          در باربرشاپ سلطان، با تیغ و قیچی حرفه‌ای و فضایی کلاسیک،
+          بهترین نسخه از خودت رو می‌بینی. نوبتت رو همین حالا رزرو کن.
+        </p>
+        <div class="hero-btns">
+          <a href="booking.html" class="btn btn-gold">
+            <i class="fa-regular fa-calendar-check"></i> رزرو نوبت
+          </a>
+          <a href="services.html" class="btn btn-outline">
+            <i class="fa-solid fa-list"></i> مشاهده خدمات
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="pole">
+          <div class="pole-stripe"></div>
+        </div>
+        <div class="hero-circle">
+          <i class="fa-solid fa-scissors"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== خدمات پرطرفدار ===== -->
+  <section class="section popular">
+    <div class="container">
+      <h2 class="section-title">خدمات <span class="gold">پرطرفدار</span></h2>
+      <p class="section-sub">محبوب‌ترین خدمات مشتریان ما</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-scissors"></i></div>
+          <h3>کوتاهی مو</h3>
+          <p>کوتاهی حرفه‌ای با جدیدترین متدها</p>
+          <span class="price">۲۵۰٬۰۰۰ تومان</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-razor"></i></div>
+          <h3>اصلاح ریش</h3>
+          <p>فرم‌دهی و اصلاح ریش با تیغ سنتی</p>
+          <span class="price">۱۵۰٬۰۰۰ تومان</span>
+        </div>
+
+        <div class="card">
+          <div class="card-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+          <h3>رنگ و مش</h3>
+          <p>رنگ‌آمیزی و مش با مواد درجه‌یک</p>
+          <span class="price">۴۵۰٬۰۰۰ تومان</span>
+        </div>
+      </div>
+
+      <div class="center">
+        <a href="services.html" class="btn btn-outline">مشاهده همه خدمات</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== چرا ما ===== -->
+  <section class="section why">
+    <div class="container">
+      <h2 class="section-title">چرا <span class="gold">باربرشاپ سلطان؟</span></h2>
+
+      <div class="features">
+        <div class="feature">
+          <i class="fa-solid fa-user-tie"></i>
+          <h3>آرایشگران حرفه‌ای</h3>
+          <p>تیم مجرب با بیش از ۱۵ سال تجربه</p>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-clock"></i>
+          <h3>رزرو آنلاین سریع</h3>
+          <p>در چند ثانیه نوبتت رو رزرو کن</p>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>بهداشت و استریل</h3>
+          <p>ابزارهای ضدعفونی‌شده برای هر مشتری</p>
+        </div>
+        <div class="feature">
+          <i class="fa-solid fa-mug-hot"></i>
+          <h3>فضای دنج</h3>
+          <p>قهوه و موسیقی، تجربه‌ای متفاوت</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>آماده‌ای برای یک ظاهر تازه؟</h2>
+      <p>همین حالا نوبتت رو رزرو کن و از تخفیف اولین رزرو بهره‌مند شو.</p>
+      <a href="booking.html" class="btn btn-gold">رزرو نوبت</a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3><i class="fa-solid fa-scissors gold"></i> باربرشاپ سلطان</h3>
+        <p>جایی که استایل مردانه معنا پیدا می‌کنه.</p>
+      </div>
+      <div>
+        <h4>لینک‌ها</h4>
+        <a href="index.html">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html">رزرو نوبت</a>
+        <a href="contact.html">تماس با ما</a>
+      </div>
+      <div>
+        <h4>تماس</h4>
+        <p><i class="fa-solid fa-location-dot"></i> تهران، خیابان ولیعصر</p>
+        <p><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+        <p><i class="fa-regular fa-clock"></i> ۱۰ تا ۲۱</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © ۱۴۰۴ باربرشاپ سلطان — تمام حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <!-- اسکریپت‌ها -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
