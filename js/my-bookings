@@ -1,0 +1,55 @@
+/* my-bookings.js */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!requireAuth()) return;
+  var user = getCurrentUser();
+  if (!user) return;
+  renderBookings(user.mobile);
+
+  function renderBookings(mobile) {
+    var listEl = document.getElementById('bookingsList');
+    var emptyEl = document.getElementById('emptyState');
+    if (!listEl) return;
+    var bookings = getBookingsByPhone(mobile) || [];
+    bookings.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    if (!bookings.length) {
+      listEl.innerHTML = '';
+      if (emptyEl) emptyEl.style.display = 'block';
+      return;
+    }
+    if (emptyEl) emptyEl.style.display = 'none';
+    listEl.innerHTML = bookings.map(bookingCardHTML).join('');
+    bindCancelButtons(mobile);
+  }
+
+  function bookingCardHTML(b) {
+    var service = getServiceById(b.serviceId);
+    var serviceName = service ? service.name : (b.serviceName || '-');
+    var price = (b.price != null) ? b.price : (service ? service.price : 0);
+    var canCancel = (b.status === 'pending' || b.status === 'confirmed');
+    return '' +
+      '<div class="booking-card">' +
+        '<div class="booking-card__head">' +
+          '<span class="booking-code">' + (b.trackingCode || b.code || '-') + '</span>' +
+          '<span class="status-badge status-' + b.status + '">' + statusLabel(b.status) + '</span>' +
+        '</div>' +
+        '<div class="booking-card__body">' +
+          '<p>' + serviceName + '</p>' +
+          '<p>' + (b.date || '-') + '</p>' +
+          '<p>' + (b.time || '-') + '</p>' +
+          '<p>' + formatPrice(price) + '</p>' +
+        '</div>' +
+        (canCancel ? '<button class="btn btn-danger cancel-btn" data-code="' + (b.trackingCode || b.code) + '">لغو نوبت</button>' : '') +
+      '</div>';
+  }
+
+  function bindCancelButtons(mobile) {
+    document.querySelectorAll('.cancel-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-code');
+        if (!confirm('مطمئنی می‌خوای لغو کنی؟')) return;
+        cancelBooking(code);
+        renderBookings(mobile);
+      });
+    });
+  }
+});
