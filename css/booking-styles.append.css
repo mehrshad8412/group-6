@@ -1,0 +1,149 @@
+
+/* ===== فرم رزرو و صفحه تأیید ===== */
+.booking-section,
+.confirmation-section {
+  padding-block: 3.5rem 5rem;
+}
+
+.booking-card,
+.confirmation-card {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.booking-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.booking-card-heading h2 { font-size: 1.35rem; margin-bottom: .15rem; }
+.booking-card-heading p,
+.field-hint { color: var(--muted); font-size: .85rem; }
+.booking-icon {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold);
+  background: rgba(212,175,55,.1);
+  font-size: 1.45rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.form-field { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.25rem; }
+.form-field label { font-weight: 600; font-size: .95rem; }
+.required-mark { color: var(--gold); }
+.optional-label { color: var(--muted); font-size: .82rem; font-weight: 400; }
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: .75rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  color-scheme: dark;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-field textarea { resize: vertical; min-height: 110px; }
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,175,55,.12);
+}
+.form-field select:disabled { opacity: .65; cursor: not-allowed; }
+.form-field option:disabled { color: var(--muted); }
+.field-hint { margin-top: -.2rem; }
+.booking-actions,
+.confirmation-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
+.booking-actions .btn,
+.confirmation-actions .btn { justify-content: center; }
+
+.form-message {
+  margin-bottom: 1.25rem;
+  padding: .8rem 1rem;
+  border: 1px solid rgba(212,175,55,.45);
+  border-radius: 10px;
+  background: rgba(212,175,55,.08);
+  color: var(--gold-soft);
+  font-size: .9rem;
+}
+.form-message[hidden] { display: none; }
+.form-message.error { border-color: rgba(220,80,80,.5); background: rgba(220,80,80,.08); color: #ffaaaa; }
+
+.confirmation-card { text-align: center; width: min(100%, 680px); }
+.success-mark,
+.error-mark {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  color: var(--gold);
+  background: rgba(212,175,55,.12);
+  border: 1px solid rgba(212,175,55,.35);
+  font-size: 2rem;
+}
+.error-mark { color: #ffaaaa; background: rgba(220,80,80,.08); border-color: rgba(220,80,80,.4); }
+.confirmation-card h2 { font-size: clamp(1.25rem, 3vw, 1.7rem); margin-bottom: .5rem; }
+.confirmation-intro { color: var(--muted); margin-bottom: 1.5rem; }
+.tracking-code-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+  background: rgba(212,175,55,.06);
+}
+.tracking-code-wrap span { color: var(--muted); font-size: .85rem; }
+.tracking-code-wrap strong { color: var(--gold); font-size: 1.35rem; letter-spacing: .06em; }
+.booking-summary {
+  padding: .5rem 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: right;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.summary-row:last-child { border-bottom: 0; }
+.summary-row span { color: var(--muted); }
+.summary-row strong { text-align: left; overflow-wrap: anywhere; }
+.confirmation-actions { justify-content: center; }
+
+@media (max-width: 640px) {
+  .booking-section,
+  .confirmation-section { padding-block: 2rem 3rem; }
+  .form-grid { grid-template-columns: 1fr; gap: 0; }
+  .booking-actions,
+  .confirmation-actions { flex-direction: column; }
+  .booking-actions .btn,
+  .confirmation-actions .btn { width: 100%; }
+  .summary-row { align-items: flex-start; }
+}
