@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <title>رزرو نوبت | باربرشاپ سلطان</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-scissors"></i> باربرشاپ <span>سلطان</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html" class="active">رزرو نوبت</a>
+        <a href="my-bookings.html">نوبت‌های من</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+
+      <div class="nav-auth" id="navAuth">
+        <!-- با JS پر می‌شه (ورود/ثبت‌نام یا نام کاربر + خروج) -->
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="منو">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>رزرو <span class="gold">نوبت</span></h1>
+        <p>خدمت دلخواهت رو انتخاب کن و زمان مناسب رو رزرو کن.</p>
+      </div>
+    </section>
+
+    <section class="booking-section container" aria-labelledby="bookingTitle">
+      <div class="booking-card">
+        <div class="booking-card-heading">
+          <span class="booking-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+          <div>
+            <h2 id="bookingTitle">فرم رزرو آنلاین</h2>
+            <p>فیلدهای ستاره‌دار الزامی هستند.</p>
+          </div>
+        </div>
+
+        <div id="bookingMessage" class="form-message" role="alert" aria-live="polite" hidden></div>
+
+        <form id="bookingForm" novalidate>
+          <div class="form-field">
+            <label for="serviceSelect">انتخاب خدمت <span class="required-mark">*</span></label>
+            <select id="serviceSelect" name="service" required>
+              <option value="">در حال بارگذاری خدمات...</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="bookingDate">تاریخ رزرو <span class="required-mark">*</span></label>
+              <input type="date" id="bookingDate" name="date" required>
+            </div>
+            <div class="form-field">
+              <label for="bookingTime">ساعت رزرو <span class="required-mark">*</span></label>
+              <select id="bookingTime" name="time" required disabled>
+                <option value="">ابتدا تاریخ را انتخاب کن</option>
+              </select>
+              <small class="field-hint">ساعت‌های رزروشده قابل انتخاب نیستند.</small>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="bookingNotes">توضیحات <span class="optional-label">(اختیاری)</span></label>
+            <textarea id="bookingNotes" name="notes" rows="4" maxlength="500" placeholder="اگر نکته‌ای درباره رزروت داری اینجا بنویس..."></textarea>
+          </div>
+
+          <div class="booking-actions">
+            <button type="submit" id="submitBooking" class="btn btn-gold">
+              <i class="fa-solid fa-check" aria-hidden="true"></i> ثبت رزرو
+            </button>
+            <a href="services.html" class="btn btn-outline">بازگشت به خدمات</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3><i class="fa-solid fa-scissors gold"></i> باربرشاپ سلطان</h3>
+        <p>جایی که استایل مردانه معنا پیدا می‌کنه.</p>
+      </div>
+      <div>
+        <h4>لینک‌ها</h4>
+        <a href="index.html">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html">رزرو نوبت</a>
+        <a href="contact.html">تماس با ما</a>
+      </div>
+      <div>
+        <h4>تماس</h4>
+        <p><i class="fa-solid fa-location-dot"></i> تهران، خیابان ولیعصر</p>
+        <p><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+        <p><i class="fa-regular fa-clock"></i> ۱۰ تا ۲۱</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© ۱۴۰۴ باربرشاپ سلطان — تمام حقوق محفوظ است.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
