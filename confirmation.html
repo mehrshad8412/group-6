@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <title>تأیید رزرو | باربرشاپ سلطان</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-scissors"></i> باربرشاپ <span>سلطان</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html" class="active">رزرو نوبت</a>
+        <a href="my-bookings.html">نوبت‌های من</a>
+        <a href="contact.html">تماس با ما</a>
+      </nav>
+
+      <div class="nav-auth" id="navAuth">
+        <!-- با JS پر می‌شه (ورود/ثبت‌نام یا نام کاربر + خروج) -->
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="منو">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>وضعیت <span class="gold">رزرو</span></h1>
+        <p>جزئیات نوبتی که ثبت کرده‌ای.</p>
+      </div>
+    </section>
+
+    <section class="confirmation-section container">
+      <article class="confirmation-card" aria-labelledby="confirmationTitle">
+        <div class="success-mark" id="confirmationIcon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+        <h2 id="confirmationTitle">رزرو شما با موفقیت ثبت شد</h2>
+        <p class="confirmation-intro" id="confirmationIntro">اطلاعات رزرو و کد پیگیری شما در ادامه آمده است.</p>
+
+        <div class="tracking-code-wrap">
+          <span>کد پیگیری</span>
+          <strong id="trackingCode" dir="ltr">—</strong>
+        </div>
+
+        <div class="booking-summary" id="bookingSummary" aria-live="polite">
+          <div class="summary-row"><span>خدمت</span><strong id="summaryService">—</strong></div>
+          <div class="summary-row"><span>تاریخ</span><strong id="summaryDate">—</strong></div>
+          <div class="summary-row"><span>ساعت</span><strong id="summaryTime">—</strong></div>
+          <div class="summary-row"><span>مبلغ</span><strong id="summaryPrice">—</strong></div>
+        </div>
+
+        <div class="confirmation-actions">
+          <a href="my-bookings.html" class="btn btn-gold"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> برو به نوبت‌های من</a>
+          <a href="index.html" class="btn btn-outline">بازگشت به صفحه اصلی</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3><i class="fa-solid fa-scissors gold"></i> باربرشاپ سلطان</h3>
+        <p>جایی که استایل مردانه معنا پیدا می‌کنه.</p>
+      </div>
+      <div>
+        <h4>لینک‌ها</h4>
+        <a href="index.html">خانه</a>
+        <a href="services.html">خدمات</a>
+        <a href="booking.html">رزرو نوبت</a>
+        <a href="contact.html">تماس با ما</a>
+      </div>
+      <div>
+        <h4>تماس</h4>
+        <p><i class="fa-solid fa-location-dot"></i> تهران، خیابان ولیعصر</p>
+        <p><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</p>
+        <p><i class="fa-regular fa-clock"></i> ۱۰ تا ۲۱</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© ۱۴۰۴ باربرشاپ سلطان — تمام حقوق محفوظ است.</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      const title = document.getElementById('confirmationTitle');
+      const intro = document.getElementById('confirmationIntro');
+      const icon = document.getElementById('confirmationIcon');
+      const summary = document.getElementById('bookingSummary');
+
+      const setText = (id, value) => {
+        document.getElementById(id).textContent = value == null || value === '' ? '—' : String(value);
+      };
+      const showError = (message) => {
+        title.textContent = 'اطلاعات رزرو پیدا نشد';
+        intro.textContent = message;
+        icon.classList.add('error-mark');
+        icon.innerHTML = '<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>';
+        summary.hidden = true;
+        setText('trackingCode', code || 'نامعتبر');
+      };
+
+      if (!code || typeof getBookings !== 'function') {
+        showError('کد پیگیری معتبر نیست یا اطلاعات رزرو در دسترس نیست.');
+        return;
+      }
+
+      const booking = getBookings().find(item => item.code === code);
+      if (!booking) {
+        showError('این رزرو در حافظه مرورگر پیدا نشد. اگر اطلاعات مرورگر پاک شده، ممکن است رزرو در دسترس نباشد.');
+        return;
+      }
+
+      const service = typeof getServiceById === 'function' ? getServiceById(booking.serviceId) : null;
+      const price = booking.price != null ? booking.price : service?.price;
+      const dateValue = booking.date ? new Date(`${booking.date}T00:00:00`) : null;
+      const formattedDate = dateValue && !Number.isNaN(dateValue.getTime())
+        ? dateValue.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' })
+        : booking.date;
+
+      setText('trackingCode', booking.code);
+      setText('summaryService', booking.serviceName || service?.name);
+      setText('summaryDate', formattedDate);
+      setText('summaryTime', booking.time);
+      setText('summaryPrice', typeof price === 'number' && typeof formatPrice === 'function' ? formatPrice(price) : '—');
+    })();
+  </script>
+</body>
+</html>
