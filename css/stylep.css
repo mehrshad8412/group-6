@@ -1,0 +1,26 @@
+/* ===== My Bookings ===== */
+.bookings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+@media (max-width: 600px) { .bookings-grid { grid-template-columns: 1fr; } }
+.booking-card { background: var(--card); border: 1px solid rgba(212,175,55,.25); border-radius: 12px; padding: 1rem; }
+.booking-card__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+.booking-code { color: var(--gold); font-weight: 700; }
+.status-badge { padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; }
+.status-pending { background: #4a3b00; color: #ffd54f; }
+.status-confirmed { background: #0b3d2e; color: #4ade80; }
+.status-canceled { background: #4a1a1a; color: #f87171; }
+.status-done { background: #2a2a2a; color: #bbb; }
+.booking-card__body p { margin: .35rem 0; color: #ddd; }
+.btn-danger { background: #b91c1c; color: #fff; border: none; padding: .5rem 1rem; border-radius: 8px; cursor: pointer; margin-top: .75rem; font-family: inherit; }
+.btn-danger:hover { background: #991b1b; }
+.empty-state { text-align: center; padding: 3rem 1rem; color: #ccc; }
+
+/* ===== Contact ===== */
+.contact-section { margin-bottom: 2rem; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-info p { margin: .6rem 0; color: #ddd; }
+.social-links { margin-top: 1rem; display: flex; gap: 1rem; }
+.social-links a { color: var(--gold); }
+.contact-form { display: flex; flex-direction: column; gap: .75rem; }
+.contact-form input, .contact-form textarea { background: var(--card); border: 1px solid #333; color: #fff; padding: .7rem; border-radius: 8px; font-family: inherit; }
+.success-msg { color: #4ade80; margin-top: .5rem; }
